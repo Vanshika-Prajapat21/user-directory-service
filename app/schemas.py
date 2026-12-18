@@ -84,7 +84,7 @@ class UserFilter:
 
 
 def convert_user(user, viewer_id, viewer_role) -> UserType:
-    is_admin = viewer_role == "ADMIN"
+    is_admin = (viewer_role or "").upper() == "ADMIN"
     is_owner = str(user.id) == str(viewer_id)
 
     return UserType(

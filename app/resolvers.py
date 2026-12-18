@@ -178,10 +178,10 @@ class Mutation:
         self,
         info: strawberry.Info,
         user_id: int
-    ) -> bool:
+    ) -> UserType:
 
         if (info.context["user_role"] or "").upper() != "ADMIN":
-          raise Exception("Only ADMIN can deactivate users.")
+            raise Exception("Only ADMIN can deactivate users.")
 
         db: AsyncSession = info.context["db"]
 
@@ -197,5 +197,10 @@ class Mutation:
         user.is_active = False
 
         await db.commit()
+        await db.refresh(user)
 
-        return True
+        return convert_user(
+    user,
+    info.context["user_id"],
+    info.context["user_role"]
+)

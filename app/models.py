@@ -9,6 +9,7 @@ from sqlalchemy import (
     ForeignKey,
     Enum
 )
+from sqlalchemy import Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -38,7 +39,7 @@ class User(Base):
 
     # 3. Email
     email: Mapped[str] = mapped_column(
-        String(150), unique=True, nullable=False
+        String(150), unique=True, nullable=False, index=True
     )
 
     # 4. Role
@@ -50,17 +51,17 @@ class User(Base):
 
     # 5. Department
     department: Mapped[str] = mapped_column(
-        String(100), nullable=False
-    )
+    String(50), nullable=False, index=True
+)
 
     # 6. Bio
     bio: Mapped[str | None] = mapped_column(
-        String(500), nullable=True
+        Text, nullable=True
     )
 
     # 7. Avatar URL
     avatar_url: Mapped[str | None] = mapped_column(
-        String(500), nullable=True
+        String(255), nullable=True
     )
 
     # 8. Active status
